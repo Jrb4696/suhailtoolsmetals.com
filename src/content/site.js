@@ -47,17 +47,10 @@ export const hero = {
     alt: 'A Tata Hitachi excavator pulling down a brick building, rubble heaped in front of it',
     pos: '50% 42%',
   },
-  // the small photograph beside the lead
-  inset: {
-    src: '/photos/crane-lifting-structure.webp',
-    alt: 'A crane lifting a steel structure off a plant on chains',
-  },
-  // the angled card in the frame's lower right corner, linking to the clips
-  card: {
-    label: 'Watch the crew at work',
-    href: '#video',
-    photo: { src: '/photos/excavator-pulling-building.webp', alt: '' },
-  },
+  // the excavator cut out of that same photograph (the client's own cut, 'Website/hero-excavator-cutout.png'),
+  // cropped to its outline: box is where that crop sits in the 2000 x 1920 photograph, so Hero.jsx can lay it
+  // exactly over the picture and let the boom and the tracks run past the frame's edges
+  cutout: { src: '/photos/hero-excavator-cutout.webp', small: '/photos/hero-excavator-cutout-557.webp', box: [767, 126, 1881, 1688], size: [2000, 1920] },
 };
 
 export const services = {
@@ -106,6 +99,7 @@ export const currentProjects = {
 // TODO(client): photographs of these exact jobs, if you have them, so each can get its own picture.
 export const milestones = {
   title: 'Milestones, 2007 to 2025',
+  lead: 'Ten jobs from 18 years of work. Step through them with the arrows, or swipe.',
   items: [
     { year: 2025, job: 'Officer’s quarters demolition', client: 'Airport Authority of India' },
     { year: 2025, job: 'Runway panels, cables and light masts', client: 'Airport Authority of India' },
@@ -117,11 +111,6 @@ export const milestones = {
     { year: 2011, job: 'Wharf crane dismantling', client: 'Tuticorin Port Trust' },
     { year: 2010, job: 'Electrical units disposal', client: 'BPCL, Kochi' },
     { year: 2007, job: 'Boeing aircraft dismantling', client: 'Blue Dart' },
-  ],
-  photos: [
-    { src: '/photos/excavator-rubble.webp', alt: 'An excavator working on a demolition site under a blue sky' },
-    { src: '/photos/roof-truss-dismantling.webp', alt: 'Workers taking apart a steel roof truss' },
-    { src: '/photos/steel-frame-dismantling.webp', alt: 'A steel frame of a plant, partly dismantled' },
   ],
 };
 

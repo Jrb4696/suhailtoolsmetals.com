@@ -61,14 +61,17 @@ footer.footer.closing { --bg: var(--p-bg); --surface: var(--p-surface); backgrou
 
 /* ---- the framed hero (Hero.jsx). One rounded photograph across the wrap; the words sit in a panel of
    the page ground cut out of its top left corner, the two inner corners of the cut rounded off by
-   ::before and ::after; an angled card is cut into the lower right corner, its ground-coloured band
-   (.hero-card::before) and its own shape both drawn as SVG masks on a 320 square, so they scale together. */
+   ::before and ::after. */
 .hero--frame { --hgap: 40px; --hpadb: 24px; --fr: 28px; }   /* 40: the h1's ascenders clear the header */
 .hero-frame { position: relative; height: 100%; container-type: inline-size; }
-/* the inset photo is two grid columns wide and the words start on the third column's line */
-.hero-frame { --col: calc((100cqw - 11 * var(--gutter)) / 12); }
 .hero-frame__media { position: absolute; inset: 0; border-radius: var(--fr); overflow: hidden; background: var(--surface); }
 .hero-frame__media > img { width: 100%; height: 100%; max-width: none; object-fit: cover; }
+/* the excavator over the photograph (Hero.jsx places it): above the picture and the words' panel (so the boom rises out
+   of the frame and over the panel's rounded corner); cut off at the frame's foot. It fades in after the uncover. */
+.hero--frame { position: relative; z-index: 2; }
+.hero-frame__pop { position: absolute; z-index: 2; left: 0; top: 0; width: 0; max-width: none; height: auto; pointer-events: none;
+  transition: opacity 500ms ease; }
+html.m-enter:not(.m-enter-done) .hero-frame__pop { opacity: 0; }
 .hero-frame__tab { position: absolute; top: 0; left: 0; z-index: 1; width: min(50%, 660px);
   padding: 0 var(--s-7) var(--s-7) 0; background: var(--bg); border-bottom-right-radius: var(--fr); }
 .hero-frame__tab::before, .hero-frame__tab::after { content: ""; position: absolute; width: var(--fr); height: var(--fr); pointer-events: none;
@@ -77,28 +80,10 @@ footer.footer.closing { --bg: var(--p-bg); --surface: var(--p-surface); backgrou
 .hero-frame__tab::after { top: 100%; left: 0; }
 .hero--frame h1 { font-size: var(--ly-h1-xl); text-box: trim-start cap alphabetic; }
 .hero-frame__tab > .hero-frame__row { display: flex; align-items: flex-start; gap: var(--gutter); margin-top: var(--s-7); }
-.hero-frame__inset { flex: none; width: calc(2 * var(--col) + var(--gutter)); aspect-ratio: 1; border-radius: var(--r-lg); overflow: hidden; background: var(--surface); }
-.hero-frame__inset > img { width: 100%; height: 100%; object-fit: cover; }
 .hero-frame__copy { flex: 1 1 0; min-width: 0; }
 .hero-frame__copy .hero__lead { font-size: 17px; }
 .hero-frame__copy > .btn-row { margin-top: var(--s-5); }
 
-.hero-card { position: absolute; right: 0; bottom: 0; z-index: 1; width: clamp(200px, 22vw, 320px); aspect-ratio: 1; color: #fff; }
-.hero-card::before { content: ""; position: absolute; inset: 0; background: var(--bg);
-  -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 320 320'%3E%3Cpolygon points='68,201.6 201.6,68 292,68 292,292 68,292' stroke='black' stroke-width='96' stroke-linejoin='round'/%3E%3Cpath d='M292 20H320V68H292ZM20 292H68V320H20Z'/%3E%3C/svg%3E") 0 0 / 100% 100% no-repeat; mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 320 320'%3E%3Cpolygon points='68,201.6 201.6,68 292,68 292,292 68,292' stroke='black' stroke-width='96' stroke-linejoin='round'/%3E%3Cpath d='M292 20H320V68H292ZM20 292H68V320H20Z'/%3E%3C/svg%3E") 0 0 / 100% 100% no-repeat; }
-.hero-card__shape { position: absolute; inset: 0; overflow: hidden; background: var(--p-inv-bg);
-  -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 320 320'%3E%3Cpolygon points='68,201.6 201.6,68 292,68 292,292 68,292' stroke='black' stroke-width='56' stroke-linejoin='round'/%3E%3Cpath d='M292 40H320V68H292ZM40 292H68V320H40Z'/%3E%3C/svg%3E") 0 0 / 100% 100% no-repeat; mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 320 320'%3E%3Cpolygon points='68,201.6 201.6,68 292,68 292,292 68,292' stroke='black' stroke-width='56' stroke-linejoin='round'/%3E%3Cpath d='M292 40H320V68H292ZM40 292H68V320H40Z'/%3E%3C/svg%3E") 0 0 / 100% 100% no-repeat; }
-.hero-card__shape > img { width: 100%; height: 100%; max-width: none; object-fit: cover; transition: transform 500ms var(--ease); }
-.hero-card__shape::after { content: ""; position: absolute; inset: 0; background: linear-gradient(to top, rgb(0 0 0 / .7), rgb(0 0 0 / 0) 60%); }
-.hero-card__label { position: absolute; z-index: 1; left: 18%; right: 7%; bottom: 8%; display: flex; align-items: center; justify-content: space-between;
-  gap: var(--s-3); font-size: 15px; font-weight: 500; line-height: 1.3; }
-.hero-card__go { flex: none; display: grid; place-items: center; width: 40px; height: 40px; border-radius: 50%; background: #fff; color: #1a1a1a;
-  transition: transform var(--dur) var(--ease); }
-.hero-card__go svg { width: 14px; height: 14px; }
-@media (hover: hover) and (pointer: fine) {
-  .hero-card:hover .hero-card__shape > img { transform: scale(1.03); }
-  .hero-card:hover .hero-card__go { transform: translate(2px, -2px); }
-}
 /* a small laptop: a wider panel and the split hero's h1, so the words keep to three lines and one button row */
 @media (min-width: 1024px) and (max-width: 1279px) {
   .hero-frame__tab { width: 62%; padding-right: var(--s-5); }
@@ -106,19 +91,13 @@ footer.footer.closing { --bg: var(--p-bg); --surface: var(--p-surface); backgrou
 }
 /* a tablet and a phone: the words above, the photograph in what is left, the card in its corner */
 @media (max-width: 1023px) {
-  .hero-frame__inset { width: 128px; aspect-ratio: 4 / 5; }
   .hero-frame { display: flex; flex-direction: column; }
   .hero-frame__tab { position: static; order: -1; width: auto; padding: 0; background: none; border-radius: 0; }
   .hero-frame__tab::before, .hero-frame__tab::after { display: none; }
   .hero-frame__media { position: relative; inset: auto; flex: 1 1 0; min-height: 240px; margin-top: var(--s-6); }
-  .hero-card { width: clamp(150px, 34vw, 240px); }
 }
 @media (max-width: 639px) {
-  .hero-frame__inset { display: none; }
   .hero-frame__tab > .hero-frame__row { margin-top: var(--s-5); }
-  .hero-card { width: 180px; }
-  .hero-card__label { font-size: 14px; }
-  .hero-card__go { width: 32px; height: 32px; }
 }
 
 /* the Services panel's three photograph cards */
@@ -148,6 +127,9 @@ footer.footer.closing { --bg: var(--p-bg); --surface: var(--p-surface); backgrou
   #services .frame { margin-top: var(--s-5); }
 }
 
+/* the headings of How a job runs, Milestones and Equipment: centred on the page */
+:is(#process, #milestones, #equipment) .section-head { margin-inline: auto; text-align: center; justify-items: center; }
+
 /* #process: one height for the three step photographs; three across from the laptop up */
 #process .panel { --p-h: 336px; }
 @media (min-width: 640px) and (max-width: 1279px) {
@@ -171,30 +153,93 @@ footer.footer.closing { --bg: var(--p-bg); --surface: var(--p-surface); backgrou
   #projects .develop { min-height: 0; height: 320px; }
 }
 
-/* #milestones: two columns of rows, then three photographs of one height and three widths (5, 4, 3 columns).
-   From 640px the two groups (.ms__a, .ms__b) dissolve into one grid; on a phone each is one screen (.g2m). */
-#milestones .strip { margin-top: var(--s-6); }
-#milestones .strip .frame { --ratio: 0px; height: clamp(120px, calc(var(--ly-fit) * .28), 216px); }
-@media (min-width: 640px) {
-  #milestones .ms { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: var(--gutter); align-items: start; }
-  #milestones .ms__a, #milestones .ms__b { display: contents; }
-  #milestones .section-head { grid-column: 1 / -1; grid-row: 1; }
-  #milestones .ms__a > .rows { grid-column: 1; grid-row: 2; }
-  #milestones .ms__b > .rows { grid-column: 2; grid-row: 2; }
-  #milestones .strip { grid-column: 1 / -1; grid-row: 3; }
-}
-@media (min-width: 640px) and (max-width: 1023px) {
-  #milestones .strip { grid-template-columns: repeat(12, minmax(0, 1fr)); }
-  #milestones .strip > :nth-child(1) { grid-column: auto / span 5; }
-  #milestones .strip > :nth-child(2) { grid-column: auto / span 4; }
-  #milestones .strip > :nth-child(3) { grid-column: auto / span 3; }
-  #milestones .strip .frame { height: clamp(160px, 22svh, 260px); }
+/* ---- the overlap: #projects holds still (Projects.jsx sets --stick from its height) and #milestones, a white panel with
+   rounded top corners and a soft shadow, comes up over it, already lapping its foot at rest. Every section after it sits
+   above the held one. */
+#projects:is([style*="--stick"]) { position: sticky; top: var(--stick); z-index: 0; }
+#milestones, #milestones ~ section { position: relative; z-index: 1; }
+#milestones { --lap: clamp(24px, 4vw, 56px); margin-top: calc(-1 * var(--lap));
+  border-radius: var(--lap) var(--lap) 0 0; box-shadow: 0 -18px 40px -22px rgb(40 28 12 / .22); }
+
+/* ---- the milestone dial (Milestones.jsx). A panel on the cream with a faint bronze glow at its foot. In it a wide
+   circle (--r, set from the dial's width) shows only its top arc; the jobs are points on it, --step degrees apart,
+   and the circle turns by --at steps so the chosen one stands at the top. The two points beside it carry their job
+   in small type and lean with the arc; further ones fade out. Under the arc the job comes in word by word out of a
+   blur; under that Back, the ticks (the chosen one a pill with its year) and Next. */
+.tl { position: relative; overflow: clip; border-radius: var(--r-lg); touch-action: pan-y; user-select: none;
+  padding: var(--s-6) var(--s-6) var(--s-5);
+  background:
+    radial-gradient(50% 70% at 12% 115%, rgb(158 106 44 / .20), transparent 70%),
+    radial-gradient(45% 65% at 88% 115%, rgb(214 160 96 / .26), transparent 70%),
+    radial-gradient(40% 55% at 50% 125%, rgb(255 255 255 / .9), transparent 70%),
+    var(--p-bg); }
+.tl__dial { --r: 2400px; --step: 10deg; position: relative; height: 150px; }
+.tl__wheel { position: absolute; left: 50%; top: 28px; width: calc(2 * var(--r)); height: calc(2 * var(--r)); margin-left: calc(-1 * var(--r));
+  border-radius: 50%; border: 1px solid color-mix(in oklab, var(--ink) 22%, transparent); pointer-events: none;
+  transform: rotate(calc(var(--at) * var(--step) * -1)); transition: transform 900ms cubic-bezier(.22, .8, .24, 1); }
+.tl__mark { position: absolute; left: 50%; top: -1px; width: 0; height: calc(var(--r) + 1px); transform-origin: 0 100%;
+  transform: rotate(calc(var(--i) * var(--step))); transition: opacity 500ms ease; }
+.tl__dot { position: absolute; left: 0; top: 0; width: 7px; height: 7px; border-radius: 50%; translate: -50% -50%;
+  background: color-mix(in oklab, var(--ink) 45%, var(--p-bg)); transition: background 400ms ease, scale 400ms ease; }
+.tl__label { position: absolute; left: 0; top: 14px; translate: -50% 0; display: grid; justify-items: center; gap: 2px; width: 180px; text-align: center; }
+.tl__year { font: 400 18px/1.2 var(--font-display); color: var(--muted); transition: color 400ms ease; }
+.tl__cap { font-size: 12px; line-height: 1.35; color: var(--muted); text-wrap: balance; transition: opacity 400ms ease; }
+.tl__mark.is-at .tl__dot { background: var(--accent); scale: 1.3; }
+.tl__mark.is-at .tl__year { color: var(--ink); }
+.tl__mark.is-at .tl__cap { opacity: 0; }
+.tl__mark[data-d="2"] { opacity: .45; }
+.tl__mark[data-d="2"] .tl__cap { opacity: 0; }
+.tl__mark[data-d="3"] { opacity: 0; }
+
+/* the circle runs far below the arc (clipped by the panel): the words and controls sit above it */
+.tl__stage, .tl__controls { position: relative; z-index: 1; }
+.tl__stage { display: grid; place-items: center; min-height: 250px; text-align: center; padding: var(--s-4) 0 var(--s-6); }
+.tl__now { display: grid; justify-items: center; gap: var(--s-3); }
+.tl__date { font-size: var(--t-lead); color: var(--muted); }
+.tl__title { font-size: var(--t-h2); line-height: 1.1; max-width: 18ch; text-wrap: balance; }
+.tl__client { font-size: var(--t-small); font-weight: 500; color: #7e5320; }   /* the brand bronze deepened: 5.7:1 on the panel (the bronze itself is 4:1) */
+.tl__w { display: inline-block; white-space: pre; }
+/* the reveal: from the first move on, each word comes in out of a blur, one after another */
+.tl__stage.is-moving :is(.tl__date, .tl__w, .tl__client) { animation: tl-in 700ms cubic-bezier(.22, .8, .24, 1) both; }
+.tl__stage.is-moving .tl__date { animation-delay: 120ms; }
+.tl__stage.is-moving .tl__w { animation-delay: calc(220ms + var(--w) * 70ms); }
+.tl__stage.is-moving .tl__client { animation-delay: 520ms; }
+@keyframes tl-in { from { opacity: 0; filter: blur(14px); transform: translateY(8px); } to { opacity: 1; filter: blur(0); transform: none; } }
+
+.tl__controls { display: flex; align-items: center; gap: var(--s-4); }
+/* Back and Next: round arrow buttons at the panel's two sides, level with the job's title */
+.tl__stage { position: relative; }
+.tl__arrow { position: absolute; top: 50%; translate: 0 -50%; display: grid; place-items: center; width: 52px; height: 52px; padding: 0;
+  border-radius: 50%; border: 1px solid var(--line-strong); background: #fff; color: var(--ink); cursor: pointer;
+  transition: background var(--dur) var(--ease), opacity var(--dur) var(--ease); }
+.tl__arrow--back { left: 0; }
+.tl__arrow--next { right: 0; }
+@media (hover: hover) and (pointer: fine) { .tl__arrow:not(:disabled):hover { background: var(--p-bg); } }
+.tl__arrow:disabled { opacity: .35; cursor: default; }
+.tl__chev { width: 16px; height: 16px; }
+.tl__track { flex: 1 1 0; min-width: 0; display: flex; }
+.tl__track > li { flex: 1 1 0; display: flex; justify-content: center; }
+.tl__tick { position: relative; width: 100%; height: 44px; padding: 0; border: 0; background: none; cursor: pointer; }
+.tl__tick::before { content: ""; position: absolute; left: 50%; top: 50%; width: 1px; height: 12px; translate: -50% -50%;
+  background: color-mix(in oklab, var(--ink) 30%, transparent); transition: height 200ms ease; }
+@media (hover: hover) and (pointer: fine) { .tl__tick:hover::before { height: 20px; } }
+.tl__pill { position: absolute; left: 50%; top: 50%; translate: -50% -50%; z-index: 1; padding: 4px 12px; border-radius: 999px;
+  background: #fff; box-shadow: 0 1px 2px rgb(0 0 0 / .08), 0 0 0 1px var(--line); font-size: var(--t-small); font-weight: 500; font-variant-numeric: tabular-nums; }
+
+@media (prefers-reduced-motion: reduce) {
+  .tl__wheel, .tl__mark, .tl__dot, .tl__year, .tl__cap { transition: none; }
+  .tl__stage.is-moving :is(.tl__date, .tl__w, .tl__client) { animation: tl-fade 300ms ease both; animation-delay: 0ms; }
+  @keyframes tl-fade { from { opacity: 0; } to { opacity: 1; } }
 }
 @media (max-width: 639px) {
-  #milestones .strip { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  #milestones .strip > * { grid-column: auto; }
-  #milestones .strip > :nth-child(1) { grid-column: 1 / -1; }
-  #milestones .strip .frame { height: 124px; }
+  .tl { padding: var(--s-5) var(--s-4) var(--s-4); }
+  .tl__dial { height: 96px; }
+  .tl__cap { display: none; }
+  .tl__label { width: 90px; }
+  .tl__stage { min-height: 220px; padding-bottom: var(--s-5); }
+  .tl__title { font-size: clamp(28px, 8vw, 36px); }
+  .tl__stage { padding-inline: 52px; }   /* the title keeps clear of the two arrows */
+  .tl__arrow { width: 44px; height: 44px; }
 }
 
 /* #video: one player beside the list of clips (split-mid); the portrait clip sits whole on a dark ground */

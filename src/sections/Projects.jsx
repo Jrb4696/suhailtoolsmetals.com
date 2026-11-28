@@ -1,10 +1,26 @@
+import { useEffect, useRef } from 'react';
 import Photo from '../components/Photo';
 import { currentProjects } from '../content/site';
 
 // The jobs on site now, each with its client's logo on the ground beside it (the name beside it says who, so the logo is alt=""), beside one photograph that develops as it comes on screen (the picture-develops moment).
+// The section holds still once its foot reaches the screen's foot (or its top the screen's top, when it is shorter than
+// the screen), so Milestones slides up over it (page.css, "the overlap"). The stop is set here from the section's height;
+// without script it simply scrolls.
 export default function Projects() {
+  const sec = useRef(null);
+  useEffect(() => {
+    const el = sec.current;
+    if (!el) return undefined;
+    const fit = () => el.style.setProperty('--stick', `${Math.min(0, window.innerHeight - el.offsetHeight)}px`);
+    fit();
+    const ro = new ResizeObserver(fit);
+    ro.observe(el);
+    window.addEventListener('resize', fit);
+    return () => { ro.disconnect(); window.removeEventListener('resize', fit); };
+  }, []);
+
   return (
-    <section className="section g2m" id="projects" aria-labelledby="projects-h">
+    <section className="section g2m" id="projects" aria-labelledby="projects-h" ref={sec}>
       <div className="wrap grid grid--top">
         <div className="span-6">
           <div className="section-head">
