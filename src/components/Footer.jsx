@@ -36,7 +36,7 @@ export default function Footer() {
             </div>
           </div>
           <div className="footer__legal">
-            <span>&copy; {year} {company.name}</span>
+            <span suppressHydrationWarning>&copy; {year} {company.name}</span>
             <div className="socials">
               <a href={company.instagram} target="_blank" rel="noreferrer" aria-label="Suhail Tools and Metals on Instagram">
                 <img src="/assets/icons/instagram.svg" alt="" width="20" height="20" />

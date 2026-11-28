@@ -71,7 +71,7 @@ export default function Hero() {
 
     // read the outline once from the small cut-out (same origin, so its pixels can be read)
     const img = new Image();
-    img.src = hero.cutout.small;
+    img.src = new URL(hero.cutout.small.replace(/^\//, ''), document.baseURI).href;   // from the page's own folder (the site may sit in a sub-folder)
     img.decode().then(() => {
       const cv = document.createElement('canvas');
       cv.width = img.naturalWidth;
