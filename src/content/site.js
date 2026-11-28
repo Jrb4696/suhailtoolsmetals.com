@@ -198,7 +198,6 @@ export const quote = {
     serviceOtherLabel: 'Which service?',
     serviceOtherPlaceholder: 'For example, dismantling a cooling tower',
     details: 'Anything else we should know',
-    detailsHint: 'Optional',
     detailsPlaceholder: 'Size of the site, what needs to go, when you need it cleared',
   },
   sent: 'Your quote request is in. We call or email you back.',

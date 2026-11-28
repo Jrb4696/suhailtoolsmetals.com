@@ -23,6 +23,7 @@ export default function Hero() {
     const [iw, ih] = hero.cutout.size;
     const [x0, y0, x1, y1] = hero.cutout.box;
     let edge = null;   // the excavator's outline: for each row of the cut-out, how far left it reaches (cut-out pixels)
+    const moves = () => document.documentElement.classList.contains('px-on');   // the pointer parallax is on (parallax.js)
 
     // the lead and the buttons stop 32px short of the excavator, wherever it reaches beside them (laptop and up,
     // where the words' panel lies over the photograph); measured again as the column narrows and grows taller
@@ -39,7 +40,10 @@ export default function Hero() {
         let reach = Infinity;
         for (let i = from; i <= to; i += 1) reach = Math.min(reach, edge.rows[i]);
         if (reach === Infinity) return;
-        const room = left + reach * s - (r.left - frame.left) - 32;
+        let edgeX = left + reach * s;
+        // with the parallax on, the excavator can grow 4% about the frame's centre and shift 1.8% of the frame: keep clear of that too
+        if (moves()) edgeX -= 0.04 * Math.max(0, m.offsetLeft + m.offsetWidth / 2 - edgeX) + 0.018 * m.offsetWidth;
+        const room = edgeX - (r.left - frame.left) - 32;
         c.style.maxWidth = `${Math.max(200, Math.floor(room))}px`;
       }
     };
@@ -50,10 +54,18 @@ export default function Hero() {
       const s = Math.max(w / iw, h / ih);            // object-fit: cover
       const left = m.offsetLeft + (w - iw * s) * px;  // object-position
       const top = m.offsetTop + (h - ih * s) * py;
-      // nothing runs past the frame's foot: cut the cut-out off where the frame ends (the boom still rises above it)
-      const below = Math.max(0, top + y1 * s - (m.offsetTop + h));
-      Object.assign(el.style, { left: `${left + x0 * s}px`, top: `${top + y0 * s}px`, width: `${(x1 - x0) * s}px`, height: `${(y1 - y0) * s}px`,
-        clipPath: below ? `inset(0 0 ${below}px 0)` : 'none' });
+      // nothing runs past the frame's foot: cut the cut-out off where the frame ends (the boom still rises above it);
+      // with the parallax on, a little higher, so its drift can never carry the tracks out (the photograph under it is the same)
+      const foot = m.offsetTop + h - (moves() ? 0.04 * h : 0);
+      const below = Math.max(0, top + y1 * s - foot);
+      const pl = left + x0 * s;
+      const pt = top + y0 * s;
+      Object.assign(el.style, { left: `${pl}px`, top: `${pt}px`, width: `${(x1 - x0) * s}px`, height: `${(y1 - y0) * s}px`,
+        clipPath: below ? `inset(0 0 ${below}px 0)` : 'none',
+        // the parallax (page.css): scale about the frame's centre and shift by the photograph's own size, as the photograph does
+        transformOrigin: `${m.offsetLeft + w / 2 - pl}px ${m.offsetTop + h / 2 - pt}px` });
+      el.style.setProperty('--mw', `${w}px`);
+      el.style.setProperty('--mh', `${h}px`);
       fit(left + x0 * s, top + y0 * s, s);
     };
 

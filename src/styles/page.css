@@ -100,6 +100,16 @@ html.m-enter:not(.m-enter-done) .hero-frame__pop { opacity: 0; }
   .hero-frame__tab > .hero-frame__row { margin-top: var(--s-5); }
 }
 
+/* ---- pointer parallax (parallax.js sets --px and --py, -1 to 1, and html.px-on for a mouse without reduced motion).
+   Each photograph is drawn 4% larger and moves up to 1.8% of its own size against the pointer, so it never shows an
+   edge inside its frame. The individual translate and scale properties add to any transform the kit's moments use.
+   The hero's excavator cut-out moves with its photograph (the same scale about the frame's centre and the same shift
+   in the photograph's pixels: Hero.jsx sets its origin and --mw, --mh). The header's menu pictures and videos stay still. */
+:root { --px: 0; --py: 0; }
+html.px-on main img.frame__img, html.px-on #projects .develop > img {
+  scale: 1.04; translate: calc(var(--px) * -1.8%) calc(var(--py) * -1.8%); }
+html.px-on .hero-frame__pop { scale: 1.04; translate: calc(var(--px) * var(--mw) * -0.018) calc(var(--py) * var(--mh) * -0.018); }
+
 /* the Services panel's three photograph cards */
 .menu-card .panel { --p-h: 200px; }
 
@@ -278,7 +288,8 @@ html.m-enter:not(.m-enter-done) .hero-frame__pop { opacity: 0; }
 .equip-icon { flex: none; width: 24px; height: 24px; color: var(--accent); }
 
 /* #quote: the form on the surface ground, never over a photograph */
-.field__hint { font-weight: 400; }
+/* a required field's star, in the brand bronze (the required attribute tells a screen reader) */
+.field__star { margin-left: 2px; color: #7e5320; }
 .quote__panel { background: var(--surface); padding: var(--s-7); border-radius: var(--r-lg); }
 .quote__panel textarea { min-height: 96px; }
 .rows--who > li { padding-block: var(--s-3); }

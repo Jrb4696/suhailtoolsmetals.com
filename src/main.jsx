@@ -3,6 +3,7 @@ import { flushSync } from 'react-dom';
 import App from './App';
 import { legacyRoutes } from './content/site';
 import './styles/page.css';
+import { startParallax } from './parallax';
 
 // Old page addresses (/services, /contact ...) land on the matching section of the one page.
 const path = location.pathname.replace(/\/+$/, '') || '/';
@@ -25,3 +26,6 @@ for (const src of ['/assets/system.js', '/assets/motion/motion.js', '/assets/lay
 }
 
 if (target) requestAnimationFrame(() => document.querySelector(target)?.scrollIntoView());
+
+// the photographs drift with the mouse (parallax.js)
+startParallax();
